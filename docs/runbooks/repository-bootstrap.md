@@ -14,7 +14,7 @@ by `workflow-devops/infra/scripts/github/bootstrap.sh` after the mirror exists.
 - Dependabot: `.github/dependabot.yml`
 - Code owners: `.github/CODEOWNERS`
 - Public repositories carry public data only
-- Ingested data lives in `gardusi-gustavo/database-news` and arrives by PR
+- Ingested data lives in `gardusi-gustavo/news` and arrives by PR
 
 ## Machine record
 
@@ -22,7 +22,7 @@ See `infra/config/bootstrap.json`.
 
 ```json
 {
-  "repository": "gardusi-gustavo/dashboard-news",
+  "repository": "gardusi-gustavo/news",
   "default_branch": "main",
   "required_approvals": 1,
   "squash_merge": true,

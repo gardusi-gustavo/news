@@ -6,12 +6,6 @@ cd "$ROOT"
 "$ROOT/infra/scripts/ci/check-size.sh" --root "$ROOT"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-mkdir -p "$tmp/database/data/news"
-python3 - "$tmp/database/data/news/2026-11-08.json" <<'PY'
-import json, sys
-json.dump({"schema": 1, "domain": "news", "date": "2026-11-08",
-           "generated_at": "2026-11-09T02:07:47Z", "source": {"provider": "ci"}, "items": []},
-          open(sys.argv[1], "w"), indent=2)
-PY
-python3 scripts/build.py --database "$tmp/database" --out "$tmp/dist"
+python3 scripts/build.py --database "$ROOT" --out "$tmp/dist"
 test -s "$tmp/dist/index.html"
+test -s "$tmp/dist/data/news.json"
